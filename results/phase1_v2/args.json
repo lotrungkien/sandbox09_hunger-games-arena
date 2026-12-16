@@ -1,0 +1,19 @@
+{
+  "gens": 1200,
+  "pop": 480,
+  "arenas": 60,
+  "workers": 60,
+  "sigma": 0.04,
+  "elite": 0.1,
+  "seed": 0,
+  "resume": null,
+  "curriculum": true,
+  "curriculum_gens": [
+    300,
+    600,
+    900
+  ],
+  "shaping": 0.15,
+  "ckpt_every": 25,
+  "out": "runs\\phase1_v2"
+}

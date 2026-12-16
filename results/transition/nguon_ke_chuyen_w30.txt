@@ -1,0 +1,7 @@
+=== Nguon ke chuyen tu runs/phase2b2_* ===
+random: the he sup = khong sup; thoat 50 the he cuoi = 1.00
+stop: the he sup = khong sup; thoat 50 the he cuoi = 1.00
+   -> canh ra don: nguoi choi the he 529 vs quan tro the he 552
+drama: the he sup = khong sup; thoat 50 the he cuoi = 1.00
+   -> canh ra don: nguoi choi the he 0 vs quan tro the he 9
+Da ghi sources_v2.json (9 ky nguyen)

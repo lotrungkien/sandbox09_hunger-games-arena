@@ -1,0 +1,17 @@
+=== CHUYEN PHA: cung bo nao nguoi choi (the he 924), chi khac thoi gian thao tac thap ===
+
+the gioi | quan tro | the he | sup o | thoat 10 dau | thoat 50 cuoi | tho 50 cuoi | phan boi 50 cuoi | lien minh 50 cuoi | hiem hoa vao dam dong | thoi gian tran
+45 s | random | 200 | - | 0.99 | 1.00 | 47.7 | 0.9 | 9.8 | 0.0 | 511 s
+45 s | stop | 200 | 131 | 0.95 | 0.00 | 0.5 | 9.6 | 0.8 | 16.2 | 2423 s
+45 s | drama | 200 | - | 0.96 | 1.00 | 47.6 | 0.4 | 22.0 | 2.7 | 528 s
+60 s | random | 200 | - | 0.98 | 1.00 | 47.7 | 1.0 | 7.3 | 0.0 | 565 s
+60 s | stop | 200 | 12 | 0.26 | 0.00 | 0.0 | 26.2 | 6.2 | 11.3 | 2551 s
+60 s | drama | 200 | 12 | 0.29 | 0.00 | 0.0 | 5.4 | 0.2 | 14.9 | 2520 s
+
+Ti le thoat theo khoi 10 the he (40 the he dau):
+  45 s random : 0.99  1.00  1.00  1.00
+  45 s stop   : 0.95  1.00  1.00  1.00
+  45 s drama  : 0.96  1.00  1.00  1.00
+  60 s random : 0.98  0.99  1.00  1.00
+  60 s stop   : 0.26  0.00  0.00  0.00
+  60 s drama  : 0.29  0.00  0.00  0.00

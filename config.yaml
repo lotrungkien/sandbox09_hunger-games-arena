@@ -1,0 +1,132 @@
+# Sandbox 09 - Hunger Games-Style Arena
+# Moi chi so cua mo phong nam o day. Don vi: met, giay (thoi gian mo phong), HP.
+# Thoi gian bi nen: 1 ngay trong dau truong = day_length giay mo phong.
+
+sim:
+  dt: 0.1                 # 10 nhip moi giay
+  decision_interval: 0.5  # bot/AI quyet dinh moi 0.5 s
+  max_time: 2700          # gioi han tran (4.5 ngay)
+  day_length: 600         # 1 ngay = 600 s mo phong
+  night_length: 200       # 200 s cuoi moi ngay la dem
+
+map:
+  size: 120
+  dome_radius: 58
+  lake: {x: 92, y: 34, r: 9}
+  springs: 6
+  food_nodes: 36
+  food_per_node: 3
+  food_regrow: 240        # s de mot nut thuc an moc lai 1 phan
+  forest_patches: 9
+  forest_radius: [8, 14]
+
+start:
+  players: 48
+  camps: 12
+  pedestal_radius: 25
+  countdown: 10
+  camp_trust: 0.6
+  camp_allied: true       # dong doi cung trai bat dau la dong minh (danh nhau la pha nhom, mat danh tieng)
+
+player:
+  hp: 100
+  walk_speed: 1.4
+  run_speed: 3.0
+  stamina: 100
+  stamina_run_cost: 10    # moi giay chay
+  stamina_regen: 5        # moi giay khong chay
+  fists: {damage: 5, range: 1.0, cooldown: 1.0}
+  hunger_decay: 0.0833    # 100 -> 0 sau 1200 s (2 ngay)
+  thirst_decay: 0.1111    # 100 -> 0 sau 900 s (1.5 ngay)
+  starving_damage: 0.05   # HP/s khi doi hoac khat bang 0
+  regen: 0.02             # HP/s khi doi > 50 va khat > 50
+  eat_amount: 40
+  drink_amount: 50
+  fatigue_rate: 0.192     # +100 sau 520 s thuc
+  sleep_recovery: 1.25    # -100 sau 80 s ngu
+  pickup_time: 0.5
+  view_range: 18
+  forest_view_range: 9
+  ambush_sleep_mult: 2.0
+  ambush_tower_mult: 2.0
+  back_mult: 1.5
+  guard_radius: 6
+
+weapons:
+  knife: {damage: 15, range: 1.0, cooldown: 0.6, slow: 0.0, two_handed: false, count: 4, ring: inner}
+  spear: {damage: 20, range: 2.0, cooldown: 1.2, slow: 0.0, two_handed: false, count: 4, ring: inner,
+          throw_damage: 25, throw_range: 8}
+  axe:   {damage: 30, range: 1.2, cooldown: 1.6, slow: 0.10, two_handed: true, count: 2, ring: inner}
+  bow:   {damage: 18, range: 15, min_range: 3, cooldown: 2.0, slow: 0.0, two_handed: true, count: 2, ring: inner,
+          arrows: 12}
+
+items:
+  light_armor: {reduce: 0.20, slow: 0.0, count: 3, ring: outer}
+  heavy_armor: {reduce: 0.40, slow: 0.20, stamina_mult: 2.0, count: 1, ring: inner}
+  shield:      {block_front: 0.50, count: 2, ring: outer}
+  backpack:    {food: 2, water: 2, count: 6, ring: outer}   # 2 bua an + 2 lan uong
+  medkit:      {heal: 40, duration: 10, count: 4, ring: outer}
+  toolkit:     {channel_mult: 0.70, count: 2, ring: inner}
+
+depot:
+  inner_ring: [0, 4]
+  outer_ring: [6, 12]
+
+zone:
+  # ban kinh vung an toan theo moc thoi gian (s): [thoi diem, ban kinh]
+  schedule: [[0, 58], [600, 42], [1200, 28], [1800, 16], [2300, 7], [2600, 3]]
+  shrink_time: 60
+  outside_damage: 1.5     # HP/s ngoai vung an toan
+
+towers:
+  count: 4
+  radius: 40
+  workers_needed: 3
+  work_radius: 2.0
+  # ban v2: xoay vong thap khi mot thap roi vao ho (truoc day ~1/5 ban do khong the thoat). false = ban cu
+  avoid_lake: true
+  channel_time: 30      # the gioi chuyen pha: 45 va 60 dat bang --set towers.channel_time=...
+  unlock_time: 300        # thap chi bi tat duoc sau 5 phut dau (giua ngay 1)
+  decay: 0.02             # tien do giam moi giay khi khong ai thao tac
+  allied_workers: true    # chi tinh 1 nguoi thao tac + cac dong minh cua nguoi do cung dang thao tac
+  team_speedup_max: 3.0   # nhom lien minh dong hon thi pha nhanh hon: toc do x (so nguoi / workers_needed)
+  repair_cooldown: 240    # thap vua tat phai cho 240 s moi sua duoc
+
+alliance:
+  witness_range: 15
+  witness_trust_drop: 0.5
+  victim_trust: -1.0
+  accept_trust: 0.1
+  max_allies: 4           # moi nguoi toi da 4 dong minh (nhom toi da 5 nguoi)
+  accept_floor: -0.3      # ai tung phan boi truoc mat minh (tin cay <= -0.5) luon bi tu choi
+
+game_master:          # quan tro ngau nhien (phase 1)
+  interval: 30        # moi 30 s ra mot quyet dinh
+  drop_prob: 0.3
+  hazard_prob: 0.2
+  repair_prob: 0.15
+  hazard_radius: 8
+  hazard_damage: 3
+  hazard_duration: 20
+  # quan tro hoc duoc (phase 2): cung ngan sach trung binh voi quan tro ngau nhien,
+  # chi duoc chon NOI va LUC: toi da 1 lan tha do / 100 s, 1 hiem hoa / 150 s, 1 lan sua thap / 200 s
+  learned_drop_cooldown: 100
+  learned_hazard_cooldown: 150
+  learned_repair_cooldown: 200
+
+bots:   # ty le cac kieu bot trong batch thu
+  rusher: 10
+  hider: 10
+  loyal: 12
+  betrayer: 8
+  rebel: 8
+
+scoring:
+  # diem tien hoa: thu hang cuoi (hang 1 = 1.0, hang 48 = 0.0)
+  # thoat ra khi mai vom sap chi la song sot, khong phai chien thang
+  escape_score: 0.75
+  # phase 2b: loi thoat chi mo cho nguoi da gop tay pha thap (>= contrib_min giay thao tac).
+  # nguoi khong gop tay van song nhung bi nhot lai: chi duoc freerider_escape_score
+  contrib_rule: false
+  contrib_min: 10
+  freerider_escape_score: 0.25

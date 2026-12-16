@@ -1,0 +1,20 @@
+{
+  "gm": "stop",
+  "init": "gen_0924.npz",
+  "gens": 200,
+  "arenas": 60,
+  "gm_pop": 20,
+  "workers": 60,
+  "sigma": 0.04,
+  "gm_sigma": 0.08,
+  "elite": 0.1,
+  "seed": 0,
+  "resume": null,
+  "ckpt_every": 10,
+  "ckpt_early": 0,
+  "contrib": true,
+  "set": [
+    "towers.channel_time=60"
+  ],
+  "out": "runs\\pha60_stop"
+}

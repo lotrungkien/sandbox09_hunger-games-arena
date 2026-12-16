@@ -1,0 +1,19 @@
+=== The gioi 30 s (runs/phase2b2_*) ===
+random: chua co ket qua
+stop: chua co ket qua
+drama: chua co ket qua
+Da ghi sources_w30.json (5 ky nguyen)
+=== The gioi 45 s (runs/pha45_*) ===
+random: the he sup = khong sup; thoat 10 the he dau = 0.99; 50 the he cuoi = 1.00
+stop: the he sup = 131; thoat 10 the he dau = 0.95; 50 the he cuoi = 0.00
+   -> canh ra don: nguoi choi the he 119 vs quan tro the he 126
+drama: the he sup = khong sup; thoat 10 the he dau = 0.96; 50 the he cuoi = 1.00
+   -> canh ra don: nguoi choi the he 0 vs quan tro the he 9
+Da ghi sources_w45.json (8 ky nguyen)
+=== The gioi 60 s (runs/pha60_*) ===
+random: the he sup = khong sup; thoat 10 the he dau = 0.98; 50 the he cuoi = 1.00
+stop: the he sup = 12; thoat 10 the he dau = 0.26; 50 the he cuoi = 0.00
+   -> canh ra don: nguoi choi the he 0 vs quan tro the he 7
+drama: the he sup = 12; thoat 10 the he dau = 0.29; 50 the he cuoi = 0.00
+   -> canh ra don: nguoi choi the he 0 vs quan tro the he 7
+Da ghi sources_w60.json (8 ky nguyen)
